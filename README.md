@@ -7,9 +7,9 @@ geometry is computed and checked in Lean; the stacking is a conclusion, not a hy
 Sources: DICTO, *A Key for the Close-Packed Stackings* (paper #133: the counts of Theorem 2; Theorem 6, first
 sentence, at the ideal ratio, with its proof steps (1)–(3)), DICTO DOI:
 [10.5281/zenodo.24973586](https://doi.org/10.5281/zenodo.24973586); DICTO, *Four Cells Build Every Ice Stacking*
-(paper #131, Version 1: the four keyed oxygen cells and their key, Section 5), DICTO DOI:
-[10.5281/zenodo.24962889](https://doi.org/10.5281/zenodo.24962889). #133 states the rigidity as Theorem 6; for ice,
-#131 v1 left it open (Section 5) and it is proved here.
+(paper #131, Version 2: the four keyed oxygen cells and their key, Section 5; Proposition 6 and Theorem 7, rigidity), DICTO DOI:
+[10.5281/zenodo.24962888](https://doi.org/10.5281/zenodo.24962888). #133 states the rigidity as Theorem 6, #131 Version 2 as
+Theorem 7.
 
 Author and maintainer: DICTO. The statements and proofs were written with Claude (Anthropic); see `formalization.yaml`,
 section `automation`.
@@ -125,7 +125,7 @@ one minute.
 
 - DICTO, *A Key for the Close-Packed Stackings* (paper #133), DICTO DOI 10.5281/zenodo.24973586 — the key; the
   counts of Theorem 2 and Theorem 6 (first sentence, ideal ratio, proof steps (1)–(3)) are formalised here.
-- DICTO, *Four Cells Build Every Ice Stacking* (paper #131, Version 1), DICTO DOI 10.5281/zenodo.24962889 — the four
+- DICTO, *Four Cells Build Every Ice Stacking* (paper #131, Version 2), DICTO DOI 10.5281/zenodo.24962888 — the four
   keyed oxygen cells and their key; Version 1 left their rigidity open (Section 5); it is proved here.
 - DICTO, earlier Lean entries dicto-ice-stacking-lean and dicto-metal-stacking-lean (the combinatorial word/stacking
   correspondence on a prescribed stacking); this entry proves from coordinates what those entries assumed.

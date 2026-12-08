@@ -48,12 +48,12 @@ sources:
       heptahedra and the Bain path.
     license: "CC-BY-SA-4.0"
     author_endorsement: "participated"
-  - title: "Four Cells Build Every Ice Stacking (paper #131, Version 1; Section 5, the keyed cells)"
+  - title: "Four Cells Build Every Ice Stacking (paper #131, Version 2; Section 5, Proposition 6, Theorem 7)"
     authors:
       - "DICTO"
-    id: "doi:10.5281/zenodo.24962889"
+    id: "doi:10.5281/zenodo.24962888"
     type: "paper"
-    location: "https://doi.org/10.5281/zenodo.24962889"
+    location: "https://doi.org/10.5281/zenodo.24962888"
     relationship: "formalizes"
     note: >-
       The four keyed oxygen cells and the published key are formalised as

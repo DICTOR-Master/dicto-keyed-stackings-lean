@@ -9,8 +9,8 @@ public import Mathlib
 
 Sources: DICTO, *A Key for the Close-Packed Stackings*, paper #133 (the counts of Theorem 2; Theorem 6, first sentence,
 ideal ratio, proof steps (1)-(3)), DICTO DOI: 10.5281/zenodo.24973586; DICTO, *Four Cells Build Every Ice Stacking*,
-paper #131, Version 1 (the four keyed oxygen cells and their key, Section 5), DICTO DOI: 10.5281/zenodo.24962889.
-#133 states the rigidity as Theorem 6; for ice, #131 v1 left it open (Section 5) and it is proved here.
+paper #131, Version 2 (the four keyed oxygen cells and their key, Section 5; Proposition 6 and Theorem 7, rigidity), DICTO DOI: 10.5281/zenodo.24962888.
+#133 states the rigidity as Theorem 6, #131 Version 2 as Theorem 7.
 
 **Frame.** A point `x : E3` is the real point `(x₀, √3 x₁, √(2/3) x₂)`; the Euclidean inner product of real points is
 `gR`, with Gram matrix `G = diag(1, 3, 2/3)`. Exact data are integer vectors `V3` in units of `1/24` (`V3.toE`). In
