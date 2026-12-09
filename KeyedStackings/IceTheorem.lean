@@ -61,7 +61,7 @@ theorem ice_contact' {ι : Type*} (τ : ι → Cell) (M : ι → Motion) (hτ : 
   obtain ⟨j, hji, g, hg, p, hp, -, -, hM⟩ := contact hP iceCells hτ iceExtra iceChecks i f hf
   exact ⟨j, hji, g, hg, p, hp, hM⟩
 
-/-- **Keyed ice cells force the ice stackings.** In every keyed face-to-face packing by copies of the four keyed
+/-- **Keyed ice cells force the ice stackings.** In every nonempty keyed face-to-face packing (one copy `i0` given) by copies of the four keyed
 oxygen cells (in particular in every keyed face-to-face tiling of space), there are a motion `Φ` and a stacking `a`
 such that every copy is `Φ` of the cell of an atom of the ice stacking `a` (the points at least as close to the
 atom as to every atom within squared distance `25/24`), the cell of the atom's two letters, and every atom's cell is

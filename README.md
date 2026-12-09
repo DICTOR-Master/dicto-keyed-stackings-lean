@@ -19,24 +19,22 @@ To submit an entry to Palomar, use the form at <https://submit.palomar-registry.
 **Known, new, and the question answered.** The stackings of close-packed metals and of ice are written as words in h
 and c (Jagodzinski's notation); their atoms' Voronoi cells are the rhombic and trapezo-rhombic dodecahedra (metals) and
 four oxygen cells (ice). Papers #133 and #131 mark these cells with a key (marks on faces, corners and edges) and claim
-that the key forces the stacking. New here: a machine-checked proof that **in every face-to-face packing by copies of
+that the key forces the stacking. New here: a machine-checked proof that **in every nonempty face-to-face packing by copies of
 the keyed cells in which the key fits wherever two faces meet, the copies are, up to one isometry, exactly the cells of
-the sites of a stacking**, together with the exact census of all placements of one cell on another. Question answered:
+the sites of a stacking**, together with the exact census of all corner-for-corner face matches of one cell on another
+(with the copy on either side of the face; of these, 1368 metal and 3696 ice placements have the copy beyond the face). Question answered:
 do the contact rules alone decide which assemblies occur? Yes: only the stackings, each with every cell in its place.
 
 ## Why it is of interest
 
 The mathematics: a classification of all keyed face-to-face packings of explicit polyhedra. For two families of
 explicit polyhedra with marked faces (the rhombic and trapezo-rhombic dodecahedra of the close-packed metals, and the
-four oxygen cells of ice), every face-to-face packing in which the marks fit is, up to one isometry, the cell complex
-of a stacking — and the proof starts from the exact coordinates: the complete census of placements of one cell on
-another (1368 and 3696), which of them the key admits, and the global argument that turns local contacts into layers.
+four oxygen cells of ice), every nonempty face-to-face packing in which the marks fit is, up to one isometry, the cell complex
+of a stacking — and the proof starts from the exact coordinates: the complete census of corner-for-corner face matches
+of one cell on another (two-sided; the placements beyond the face number 1368 and 3696), which of them the key admits, and the global argument that turns local contacts into layers.
 The ice case contains a step the key alone does not settle: 24 of the 48 placements it admits on bare hexagons occur in
 no stacking (two c-cells eclipsed), and they are excluded only by the geometry (a copy covering an adjacent triangle
-would overlap); `ice_eclipsed` counts them and `ice_tiling_is_stacking` uses their exclusion. This entry proves from
-coordinates what the two earlier entries (dicto-ice-stacking-lean, dicto-metal-stacking-lean) assumed, answering
-Palomar's review of the first, which asked for "a result connecting the contact rules to which assemblies or
-stackings can occur".
+would overlap); `ice_eclipsed` counts them and `ice_tiling_is_stacking` uses their exclusion.
 
 ## The results
 
@@ -66,8 +64,8 @@ theorem ice_tiling_is_stacking {ι : Type*} (τ : ι → Cell) (M : ι → Motio
 | `ice_counts_*` (16) | placements / admitted per pair of ice cells (totals 3696 / 1464) |
 | `ice_eclipsed` | 48 placements admitted on the bare hexagons of the ice cells, of which exactly 24 are excluded geometrically |
 | `metal_contact`, `ice_contact` | in a keyed packing every face is covered by a copy placed by an admitted placement |
-| `metal_tiling_is_stacking` | keyed RD/TRD packings are close-packed stackings, TRD exactly at h layers, every site's cell one copy (#133 Theorem 6, first sentence, ideal ratio, proof steps (1)–(3)) |
-| `ice_tiling_is_stacking` | keyed ice packings are ice stackings, each atom's cell of its two letters, every atom's cell one copy (left open in #131 v1, Section 5; proved here) |
+| `metal_tiling_is_stacking` | nonempty keyed RD/TRD packings are close-packed stackings, TRD exactly at h layers, every site's cell one copy (#133 Theorem 6, first sentence, ideal ratio, proof steps (1)–(3)) |
+| `ice_tiling_is_stacking` | nonempty keyed ice packings are ice stackings, each atom's cell of its two letters, every atom's cell one copy (left open in #131 v1, Section 5; proved here) |
 
 ## The model, and what is and is not formalised
 
@@ -127,8 +125,6 @@ one minute.
   counts of Theorem 2 and Theorem 6 (first sentence, ideal ratio, proof steps (1)–(3)) are formalised here.
 - DICTO, *Four Cells Build Every Ice Stacking* (paper #131, Version 2), DICTO DOI 10.5281/zenodo.24962888 — the four
   keyed oxygen cells and their key; Version 1 left their rigidity open (Section 5); it is proved here.
-- DICTO, earlier Lean entries dicto-ice-stacking-lean and dicto-metal-stacking-lean (the combinatorial word/stacking
-  correspondence on a prescribed stacking); this entry proves from coordinates what those entries assumed.
 - H. Jagodzinski, Eindimensionale Fehlordnung in Kristallen und ihr Einfluss auf die Röntgeninterferenzen, Acta
   Crystallographica 2 (1949) 201–207 — the h/c notation.
 - G. S. Zhdanov, Doklady Akademii Nauk SSSR 48 (1945); L. S. Ramsdell, Studies on silicon carbide, American

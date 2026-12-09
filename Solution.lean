@@ -55,7 +55,7 @@ theorem metal_contact {ι : Type*} (τ : ι → Cell) (M : ι → Motion) (hτ :
     ∃ j, j ≠ i ∧ ∃ g ∈ (τ j).faces, ∃ p ∈ admitted f g, ∀ x, M j x = M i (p.toFun x) := by
   exact metal_contact' τ M hτ hP i f hf
 
-/-- **Keyed close-packed cells force the stackings.** In every keyed face-to-face packing by copies of the rhombic
+/-- **Keyed close-packed cells force the stackings.** In every nonempty keyed face-to-face packing (one copy `i0` given) by copies of the rhombic
 and trapezo-rhombic dodecahedra (in particular in every keyed face-to-face tiling of space), there are a motion `Φ`
 and a close-packed stacking `a` such that every copy is `Φ` of the cell of a site of `a` (the points at least as
 close to the site as to every site within distance one), of the TRD exactly when its layer is h, and every site's
@@ -143,7 +143,8 @@ theorem ice_counts_ch_ch :
 
 /-- **The eclipsed placements of ice.** The key admits 48 placements of an ice cell on the bare hexagons of the
 ice cells; exactly 24 of them are excluded (some triangle face of the cell is such that every placement of any ice
-cell on it overlaps the placed cell); the other 24 are the true contacts. -/
+cell on it overlaps the placed cell); the other 24 do not fail this test (that they occur as contacts in stackings is
+the external computation of the papers, not a theorem here). -/
 theorem ice_eclipsed : (bareHexagonFlags.length, (bareHexagonFlags.filter id).length) = (48, 24) := by
   exact ice_eclipsed'
 
@@ -154,7 +155,7 @@ theorem ice_contact {ι : Type*} (τ : ι → Cell) (M : ι → Motion) (hτ : �
     ∃ j, j ≠ i ∧ ∃ g ∈ (τ j).faces, ∃ p ∈ admitted f g, ∀ x, M j x = M i (p.toFun x) := by
   exact ice_contact' τ M hτ hP i f hf
 
-/-- **Keyed ice cells force the ice stackings.** In every keyed face-to-face packing by copies of the four keyed
+/-- **Keyed ice cells force the ice stackings.** In every nonempty keyed face-to-face packing (one copy `i0` given) by copies of the four keyed
 oxygen cells (in particular in every keyed face-to-face tiling of space), there are a motion `Φ` and a stacking `a`
 such that every copy is `Φ` of the cell of an atom of the ice stacking `a` (the points at least as close to the
 atom as to every atom within squared distance `25/24`), the cell of the atom's two letters, and every atom's cell is

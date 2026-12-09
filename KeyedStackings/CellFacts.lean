@@ -35,7 +35,8 @@ theorem cells_corners_on_faces' : ∀ A ∈ [rd, trd, iceCC, iceHH, iceHC, iceCH
 
 /-- **The eclipsed placements of ice.** The key admits 48 placements of an ice cell on the bare hexagons of the
 ice cells; exactly 24 of them are excluded (some triangle face of the cell is such that every placement of any ice
-cell on it overlaps the placed cell); the other 24 are the true contacts. -/
+cell on it overlaps the placed cell); the other 24 do not fail this test (that they occur as contacts in stackings is
+the external computation of the papers, not a theorem here). -/
 theorem ice_eclipsed' : (bareHexagonFlags.length, (bareHexagonFlags.filter id).length) = (48, 24) := by
   decide +kernel
 

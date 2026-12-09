@@ -103,7 +103,7 @@ theorem metal_contact' {ι : Type*} (τ : ι → Cell) (M : ι → Motion) (hτ 
     contact hP [rd, trd] (fun i => by rcases hτ i with h | h <;> simp [h]) metalExtra metalChecks i f hf
   exact ⟨j, hji, g, hg, p, hp, hM⟩
 
-/-- **Keyed close-packed cells force the stackings.** In every keyed face-to-face packing by copies of the rhombic
+/-- **Keyed close-packed cells force the stackings.** In every nonempty keyed face-to-face packing (one copy `i0` given) by copies of the rhombic
 and trapezo-rhombic dodecahedra (in particular in every keyed face-to-face tiling of space), there are a motion `Φ`
 and a close-packed stacking `a` such that every copy is `Φ` of the cell of a site of `a` (the points at least as
 close to the site as to every site within distance one), of the TRD exactly when its layer is h, and every site's
