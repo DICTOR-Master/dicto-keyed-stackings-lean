@@ -28,8 +28,8 @@ rhombus a dot (mark 1) at the pole and its partner (mark 2) at the opposite corn
 `iceCC`, `iceHH`, `iceHC`, `iceCH` (the oxygen cells of an upper atom, named by its own layer's letter and the next
 layer's) carry the key of #131 (bumps and sockets on the slanted hexagons; classes 1 nine-gon, 2 bare hexagon,
 3 slanted hexagon, 4 triangle). `keyFits f g corr`: face `g` may lie on face `f`, corner `k` on corner `corr k`, when
-the classes agree, every corner of `g` carries the partner of the mark of the corner it lies on (an unmarked corner on
-an unmarked one), and an edge of `g` is marked exactly when the edge it lies on is marked.
+the classes agree, the corner each corner of `g` lies on carries the partner of its mark (an unmarked corner on an
+unmarked one), and an edge of `g` is marked exactly when the edge it lies on is marked.
 
 **Tilings.** `KeyedPacking τ M`: copies `M i '' (τ i).set` with pairwise disjoint interiors, every face of every copy a
 face of another copy *corner for corner* (`M j '' g.cornerSet = M i '' f.cornerSet`; for convex polygons this is the
@@ -37,9 +37,10 @@ same as the two faces coinciding), and the key fitting wherever a face lies on a
 copies cover space; every theorem below needs only the packing.
 
 **Placements.** `placementsBoth f g`: an algorithm listing exact motions that place face `g` on face `f`; `placements`
-keeps those whose copy lies beyond the face, `admitted` those the key admits. The census theorems characterise the
+keeps those whose placed cell's atom lies beyond the plane of the face, `admitted` those the key admits. The census theorems characterise the
 list: a motion carries the corners of `g` onto those of `f` if and only if it equals one of the motions listed by
-`placementsBoth f g`; the counts below are lengths of these lists. `tilted`: the
+`placementsBoth f g`. The counts below are the lengths of `allPlacements A B` (the far-side `placements f g` over all
+pairs of faces) and `allAdmitted A B`. `tilted`: the
 motion does not keep the layer planes parallel.
 
 **Stackings.** `IsStacking a`: positions `a k : ZMod 3` of the layers, consecutive layers different; `letter a k` is h

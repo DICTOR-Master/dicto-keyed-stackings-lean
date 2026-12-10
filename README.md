@@ -33,8 +33,8 @@ four oxygen cells of ice), every nonempty face-to-face packing in which the mark
 of a stacking — and the proof starts from the exact coordinates: the complete census of corner-for-corner face matches
 of one cell on another (two-sided; the placements beyond the face number 1368 and 3696), which of them the key admits, and the global argument that turns local contacts into layers.
 The ice case contains a step the key alone does not settle. Triangle faces carry no marks, so the key admits every
-placement on a triangle of the same class; the proof uses the key across the bond faces, and there 24 of the 48
-placements the key admits on bare hexagons fail the overlap test `excluded` (some triangle face of the cell is such that
+placement of a triangle on a triangle; the proof uses the key across the bond faces, and there 24 of the 48
+placements the key admits on bare hexagons fail the overlap test (`excluded` is true: some triangle face of the cell is such that
 every admitted placement on it overlaps the placed cell), so they cannot occur in a keyed packing (library lemma
 `excluded_false`); `ice_eclipsed` counts them and `ice_tiling_is_stacking` uses their exclusion. That these 24 occur
 in no stacking (two c-cells eclipsed) is the papers' computation.
@@ -68,7 +68,7 @@ theorem ice_tiling_is_stacking {ι : Type*} (τ : ι → Cell) (M : ι → Motio
 | `ice_eclipsed` | 48 placements admitted on the bare hexagons of the ice cells, of which exactly 24 fail the overlap test `excluded` |
 | `metal_contact`, `ice_contact` | in a keyed packing every face is covered by a copy placed by an admitted placement |
 | `metal_tiling_is_stacking` | nonempty keyed RD/TRD packings are close-packed stackings, TRD exactly at h layers, every site's cell one copy (#133 Theorem 6, first sentence, ideal ratio, proof steps (1)–(3)) |
-| `ice_tiling_is_stacking` | nonempty keyed ice packings are ice stackings, each atom's cell of its two letters, every atom's cell one copy (left open in #131 v1, Section 5; proved here) |
+| `ice_tiling_is_stacking` | nonempty keyed ice packings are ice stackings, each atom's cell of its two letters, every atom's cell one copy (left open in #131 Version 1, Section 5; #131 Version 2, Theorem 7; formalised here) |
 
 ## The model, and what is and is not formalised
 
@@ -100,10 +100,9 @@ theorem ice_tiling_is_stacking {ι : Type*} (τ : ι → Cell) (M : ι → Motio
 
 Exact data are integers; the finite checks run in the kernel (`decide +kernel`, standard axioms only), split per face
 to keep each kernel check small. `determine`: a motion is fixed by three corners of a face (cofactor identity).
-`census`: the listed placements are all of them. `contact`: in a packing, census + witness points + the key.
+`census`: every motion carrying the corners of `g` onto those of `f` is in `placementsBoth f g`. `contact`: in a packing, census + witness points + the key.
 Per-face kernel checks (`faceOK`) also verify a *closure* property: for every window of a site, every keyed symmetry
-and every admitted placement across a bond face, the neighbour is the canonical cell of the neighbouring site (metals:
-every face; ice: every bond face, where the placement either fails the overlap test or closes). The
+and every admitted placement, the neighbour is the canonical cell of the neighbouring site (metals: every face; ice: every bond face, where the placement either fails the overlap test or closes). The
 global argument (`MetalMain`, `IceTheoremAux`): copies sit at sites; every neighbour of a sitting copy sits; one
 position and one window per height (midpoints of nearest points of different positions lie inside both cells); the
 positions form a stacking; every copy sits at a site (metals: a site within distance < 1 and a ball of radius 1/2 in
@@ -127,7 +126,7 @@ the whole build peaked at 24 GB. The slowest modules (the kernel checks) take ab
 - DICTO, *A Key for the Close-Packed Stackings* (paper #133), DICTO DOI 10.5281/zenodo.24973586 — the key; the
   counts of Theorem 2 and Theorem 6 (first sentence, ideal ratio, proof steps (1)–(3)) are formalised here.
 - DICTO, *Four Cells Build Every Ice Stacking* (paper #131, Version 2), DICTO DOI 10.5281/zenodo.24962888 — the four
-  keyed oxygen cells and their key; Version 1 left their rigidity open (Section 5); it is proved here.
+  keyed oxygen cells and their key; Version 1 left their rigidity open (Section 5); Version 2 proves it (Theorem 7), formalised here.
 - H. Jagodzinski, Eindimensionale Fehlordnung in Kristallen und ihr Einfluss auf die Röntgeninterferenzen, Acta
   Crystallographica 2 (1949) 201–207 — the h/c notation.
 - G. S. Zhdanov, Doklady Akademii Nauk SSSR 48 (1945); L. S. Ramsdell, Studies on silicon carbide, American

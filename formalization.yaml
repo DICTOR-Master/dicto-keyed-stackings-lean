@@ -60,8 +60,10 @@ sources:
     note: >-
       The four keyed oxygen cells and the published key are formalised as
       exact data. Version 1 left the rigidity of the keyed cells open
-      (Section 5); it is proved here (every face-to-face tiling by them is an
-      ice stacking), including the exclusion of the 24 eclipsed placements.
+      (Section 5); Version 2 proves it (Theorem 7), formalised here (every
+      nonempty keyed face-to-face packing by them is an ice stacking),
+      including the exclusion of the 24 placements on bare hexagons that fail
+      the overlap test.
       Not formalised: that every stacking occurs (the papers' statement),
       that the cells are the Voronoi cells (the paper's Theorem 1), the
       similarity with the heptahedra, the counts of heptahedra.
@@ -173,7 +175,7 @@ alignment:
       lean: "KeyedStackings.ice_tiling_is_stacking"
       module: "Challenge"
       status: "proved"
-      note: "Includes the exclusion of the 24 eclipsed placements; the converse is not formalised."
+      note: "Includes the exclusion of the 24 placements on bare hexagons that fail the overlap test; the converse is not formalised."
 
 acknowledgements: >-
   Mathlib and the Lean FRO toolchain; the Palomar template. The h/c notation
