@@ -23,12 +23,13 @@ reflections, translations) written in the frame. `RMotion`: an exact motion `x �
 **Keyed cells.** A `Cell` is a list of `Face`s; its set `Cell.set` is the set of points at least as close to the
 atom (the origin) as to the neighbour `nu` of each face (bisector half-spaces). A face also lists its corners (cyclic
 order), a class, marks on its corners and marks on its edges. The close-packed cells `rd` (rhombic dodecahedron, c)
-and `trd` (trapezo-rhombic dodecahedron, h) carry the key of #133 (edge pair on the RD's in-plane rhombi, dot at the
-pole of every between-layer rhombus, class 1, 2, 3 = RD in-plane, TRD in-plane, between layers). The four ice cells
+and `trd` (trapezo-rhombic dodecahedron, h) carry the key of #133 (edge pair on the RD's in-plane rhombi; on every between-layer
+rhombus a dot (mark 1) at the pole and its partner (mark 2) at the opposite corner; class 1, 2, 3 = RD in-plane, TRD in-plane, between layers). The four ice cells
 `iceCC`, `iceHH`, `iceHC`, `iceCH` (the oxygen cells of an upper atom, named by its own layer's letter and the next
 layer's) carry the key of #131 (bumps and sockets on the slanted hexagons; classes 1 nine-gon, 2 bare hexagon,
 3 slanted hexagon, 4 triangle). `keyFits f g corr`: face `g` may lie on face `f`, corner `k` on corner `corr k`, when
-the classes agree, every corner mark meets its partner, and marked edges lie on marked edges.
+the classes agree, every corner of `g` carries the partner of the mark of the corner it lies on (an unmarked corner on
+an unmarked one), and an edge of `g` is marked exactly when the edge it lies on is marked.
 
 **Tilings.** `KeyedPacking τ M`: copies `M i '' (τ i).set` with pairwise disjoint interiors, every face of every copy a
 face of another copy *corner for corner* (`M j '' g.cornerSet = M i '' f.cornerSet`; for convex polygons this is the
@@ -37,7 +38,8 @@ copies cover space; every theorem below needs only the packing.
 
 **Placements.** `placementsBoth f g`: an algorithm listing exact motions that place face `g` on face `f`; `placements`
 keeps those whose copy lies beyond the face, `admitted` those the key admits. The census theorems characterise the
-list exactly: a motion carries the corners of `g` onto those of `f` if and only if it is a listed one. `tilted`: the
+list: a motion carries the corners of `g` onto those of `f` if and only if it equals one of the motions listed by
+`placementsBoth f g`; the counts below are lengths of these lists. `tilted`: the
 motion does not keep the layer planes parallel.
 
 **Stackings.** `IsStacking a`: positions `a k : ZMod 3` of the layers, consecutive layers different; `letter a k` is h
@@ -52,11 +54,11 @@ and on its face's bisector plane). *Census*: `metal_census`, `ice_census`. *Coun
 close-packed cell on another, 936 tilted, 432 admitted, none admitted tilted), `ice_counts_*` (3696 placements,
 1464 admitted). *Contacts*: `metal_contact`, `ice_contact`: in any keyed face-to-face packing every face of every copy
 is covered by another copy placed by an admitted placement. *The stackings are forced*: `metal_tiling_is_stacking`,
-`ice_tiling_is_stacking`: every keyed face-to-face packing by these cells is, up to a motion `Φ`, the cell complex
+`ice_tiling_is_stacking`: every nonempty keyed face-to-face packing by these cells is, up to a motion `Φ`, the cell complex
 of a stacking: every copy is `Φ` of the cell of a site (of the right letters), and each site's cell is exactly one
-copy. For ice this includes that the 24 placements the key admits on the bare hexagons but which occur in no stacking
-(two c-cells eclipsed) cannot occur in a packing: a copy covering an adjacent triangle would overlap; `ice_eclipsed`
-counts them (48 admitted on bare hexagons, 24 excluded). That every stacking occurs (the converse) is the papers'
+copy. For ice the proof uses that 24 of the 48 placements the key admits on the bare hexagons fail the triangle-overlap
+test `excluded` (some triangle face of the cell is such that every admitted placement on it overlaps the placed cell),
+so they cannot occur in a keyed packing; `ice_eclipsed` counts them (48 admitted on bare hexagons, 24 excluded). That every stacking occurs (the converse) is the papers'
 statement, not formalised here; that `localCell` is the Voronoi cell of the site is the papers' computation (#131
 Theorem 1; classical for close packings), also not formalised.
 -/
@@ -185,8 +187,8 @@ noncomputable def RMotion.toFun (p : RMotion) (x : E3) : E3 := (p.q : ℝ)⁻¹ 
 
 /-- A face of a cell (atom at the origin): it lies on the bisector plane of the atom and its neighbour `nu`; its
 corners in cyclic order; its class (faces meet only faces of the same class); marks on its corners (`0` for none; a
-mark `m` must meet the mark `partner m`); marks on its edges (edge `k` joins corners `k` and `k + 1`; a marked edge must
-meet a marked edge). -/
+corner with mark `m` must lie on a corner with mark `partner m`, so an unmarked corner on an unmarked one); marks on its
+edges (edge `k` joins corners `k` and `k + 1`; an edge is marked exactly when the edge it lies on is marked). -/
 structure Face where
   nu : V3
   corners : List V3
@@ -329,8 +331,8 @@ def placementsBoth (f g : Face) : List RMotion :=
       (placesOn f g)
   else []
 
-/-- **Placements**: the motions placing a copy of a cell with face `g` on face `f`, corner for corner, the copy beyond
-the plane of `f`. -/
+/-- **Placements**: the motions placing a copy of a cell with face `g` on face `f`, corner for corner, the placed cell's
+atom beyond the plane of `f`. -/
 def placements (f g : Face) : List RMotion := (placementsBoth f g).filter (farSide f)
 
 /-- the matching of corners made by a placement: corner `k` of `g` goes to corner `corrOf f g p k` of `f` -/
@@ -352,7 +354,7 @@ def tilted (p : RMotion) : Bool := !(p.N.c2 == ⟨0, 0, p.q⟩ || p.N.c2 == ⟨0
 /-! ## The close-packed cells (paper #133), units of `1/24` -/
 
 
-/-- the rhombic dodecahedron (c): the cell of a site of a layer over A, the layers below and above over C and B; faces in cyclic order -/
+/-- the rhombic dodecahedron (c): the cell of a site of a layer over A, the layers below and above over C and B; the corners of each face in cyclic order -/
 def rd : Cell where
   faces := [
   { nu := ⟨-12, -4, -24⟩
@@ -392,7 +394,7 @@ def rd : Cell where
     corners := [⟨0, 8, 12⟩, ⟨12, 4, 6⟩, ⟨12, -4, 12⟩, ⟨0, 0, 18⟩]
     cls := 3, cmarks := [0, 2, 0, 1], emarks := [false, false, false, false] }]
 
-/-- the trapezo-rhombic dodecahedron (h): the cell of a site of a layer over A, the layers below and above over B and B; faces in cyclic order -/
+/-- the trapezo-rhombic dodecahedron (h): the cell of a site of a layer over A, the layers below and above over B and B; the corners of each face in cyclic order -/
 def trd : Cell where
   faces := [
   { nu := ⟨-12, 4, -24⟩
@@ -695,7 +697,8 @@ theorem cells_corners_on_faces : ∀ A ∈ [rd, trd, iceCC, iceHH, iceHC, iceCH]
   sorry
 
 /-- **Census (close-packed cells).** A motion carries the corners of face `g` of one cell onto the corners of face
-`f` of another exactly when it is one of the listed placements. -/
+`f` of another exactly when it equals one of the motions listed by `placementsBoth f g` (copies on either side of the
+face). -/
 theorem metal_census (A B : Cell) (hA : A = rd ∨ A = trd) (hB : B = rd ∨ B = trd) (f : Face) (hf : f ∈ A.faces)
     (g : Face) (hg : g ∈ B.faces) (R : Motion) :
     R '' g.cornerSet = f.cornerSet ↔ ∃ p ∈ placementsBoth f g, ∀ x, R x = p.toFun x := by
@@ -740,7 +743,8 @@ theorem metal_tiling_is_stacking {ι : Type*} (τ : ι → Cell) (M : ι → Mot
   sorry
 
 /-- **Census (ice cells).** A motion carries the corners of face `g` of one cell onto the corners of face `f` of
-another exactly when it is one of the listed placements. -/
+another exactly when it equals one of the motions listed by `placementsBoth f g` (copies on either side of the
+face). -/
 theorem ice_census (A B : Cell) (hA : A ∈ iceCells) (hB : B ∈ iceCells) (f : Face) (hf : f ∈ A.faces)
     (g : Face) (hg : g ∈ B.faces) (R : Motion) :
     R '' g.cornerSet = f.cornerSet ↔ ∃ p ∈ placementsBoth f g, ∀ x, R x = p.toFun x := by
@@ -813,7 +817,7 @@ theorem ice_counts_ch_ch :
   sorry
 
 /-- **The eclipsed placements of ice.** The key admits 48 placements of an ice cell on the bare hexagons of the
-ice cells; exactly 24 of them are excluded (some triangle face of the cell is such that every placement of any ice
+ice cells; exactly 24 of them are excluded (some triangle face of the cell is such that every admitted placement of an ice
 cell on it overlaps the placed cell); the other 24 do not fail this test (that they occur as contacts in stackings is
 the external computation of the papers, not a theorem here). -/
 theorem ice_eclipsed : (bareHexagonFlags.length, (bareHexagonFlags.filter id).length) = (48, 24) := by

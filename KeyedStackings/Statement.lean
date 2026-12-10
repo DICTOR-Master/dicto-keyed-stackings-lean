@@ -128,8 +128,8 @@ noncomputable def RMotion.toFun (p : RMotion) (x : E3) : E3 := (p.q : ℝ)⁻¹ 
 
 /-- A face of a cell (atom at the origin): it lies on the bisector plane of the atom and its neighbour `nu`; its
 corners in cyclic order; its class (faces meet only faces of the same class); marks on its corners (`0` for none; a
-mark `m` must meet the mark `partner m`); marks on its edges (edge `k` joins corners `k` and `k + 1`; a marked edge must
-meet a marked edge). -/
+corner with mark `m` must lie on a corner with mark `partner m`, so an unmarked corner on an unmarked one); marks on its
+edges (edge `k` joins corners `k` and `k + 1`; an edge is marked exactly when the edge it lies on is marked). -/
 structure Face where
   nu : V3
   corners : List V3
@@ -272,8 +272,8 @@ def placementsBoth (f g : Face) : List RMotion :=
       (placesOn f g)
   else []
 
-/-- **Placements**: the motions placing a copy of a cell with face `g` on face `f`, corner for corner, the copy beyond
-the plane of `f`. -/
+/-- **Placements**: the motions placing a copy of a cell with face `g` on face `f`, corner for corner, the placed cell's
+atom beyond the plane of `f`. -/
 def placements (f g : Face) : List RMotion := (placementsBoth f g).filter (farSide f)
 
 /-- the matching of corners made by a placement: corner `k` of `g` goes to corner `corrOf f g p k` of `f` -/
@@ -295,7 +295,7 @@ def tilted (p : RMotion) : Bool := !(p.N.c2 == ⟨0, 0, p.q⟩ || p.N.c2 == ⟨0
 /-! ## The close-packed cells (paper #133), units of `1/24` -/
 
 
-/-- the rhombic dodecahedron (c): the cell of a site of a layer over A, the layers below and above over C and B; faces in cyclic order -/
+/-- the rhombic dodecahedron (c): the cell of a site of a layer over A, the layers below and above over C and B; the corners of each face in cyclic order -/
 def rd : Cell where
   faces := [
   { nu := ⟨-12, -4, -24⟩
@@ -335,7 +335,7 @@ def rd : Cell where
     corners := [⟨0, 8, 12⟩, ⟨12, 4, 6⟩, ⟨12, -4, 12⟩, ⟨0, 0, 18⟩]
     cls := 3, cmarks := [0, 2, 0, 1], emarks := [false, false, false, false] }]
 
-/-- the trapezo-rhombic dodecahedron (h): the cell of a site of a layer over A, the layers below and above over B and B; faces in cyclic order -/
+/-- the trapezo-rhombic dodecahedron (h): the cell of a site of a layer over A, the layers below and above over B and B; the corners of each face in cyclic order -/
 def trd : Cell where
   faces := [
   { nu := ⟨-12, 4, -24⟩

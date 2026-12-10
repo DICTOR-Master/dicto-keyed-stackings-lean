@@ -20,10 +20,10 @@ To submit an entry to Palomar, use the form at <https://submit.palomar-registry.
 and c (Jagodzinski's notation); their atoms' Voronoi cells are the rhombic and trapezo-rhombic dodecahedra (metals) and
 four oxygen cells (ice). Papers #133 and #131 mark these cells with a key (marks on faces, corners and edges) and claim
 that the key forces the stacking. New here: a machine-checked proof that **in every nonempty face-to-face packing by copies of
-the keyed cells in which the key fits wherever two faces meet, the copies are, up to one isometry, exactly the cells of
+the keyed cells in which the key fits wherever a face lies on a face corner for corner, the copies are, up to one isometry, exactly the cells of
 the sites of a stacking**, together with the exact census of all corner-for-corner face matches of one cell on another
 (with the copy on either side of the face; of these, 1368 metal and 3696 ice placements have the copy beyond the face). Question answered:
-do the contact rules alone decide which assemblies occur? Yes: only the stackings, each with every cell in its place.
+do the contact rules, with the copies' disjoint interiors, decide which assemblies occur? Yes: only the stackings, each with every cell in its place.
 
 ## Why it is of interest
 
@@ -32,9 +32,12 @@ explicit polyhedra with marked faces (the rhombic and trapezo-rhombic dodecahedr
 four oxygen cells of ice), every nonempty face-to-face packing in which the marks fit is, up to one isometry, the cell complex
 of a stacking — and the proof starts from the exact coordinates: the complete census of corner-for-corner face matches
 of one cell on another (two-sided; the placements beyond the face number 1368 and 3696), which of them the key admits, and the global argument that turns local contacts into layers.
-The ice case contains a step the key alone does not settle: 24 of the 48 placements it admits on bare hexagons occur in
-no stacking (two c-cells eclipsed), and they are excluded only by the geometry (a copy covering an adjacent triangle
-would overlap); `ice_eclipsed` counts them and `ice_tiling_is_stacking` uses their exclusion.
+The ice case contains a step the key alone does not settle. Triangle faces carry no marks, so the key admits every
+placement on a triangle of the same class; the proof uses the key across the bond faces, and there 24 of the 48
+placements the key admits on bare hexagons fail the overlap test `excluded` (some triangle face of the cell is such that
+every admitted placement on it overlaps the placed cell), so they cannot occur in a keyed packing (library lemma
+`excluded_false`); `ice_eclipsed` counts them and `ice_tiling_is_stacking` uses their exclusion. That these 24 occur
+in no stacking (two c-cells eclipsed) is the papers' computation.
 
 ## The results
 
@@ -59,10 +62,10 @@ theorem ice_tiling_is_stacking {ι : Type*} (τ : ι → Cell) (M : ι → Motio
 | Lean | Statement |
 |---|---|
 | `cells_corners_on_faces` | sanity of the data: every corner of every face lies in its cell and on its face's bisector plane |
-| `metal_census`, `ice_census` | a motion carries the corners of face `g` onto those of face `f` iff it is a listed placement |
+| `metal_census`, `ice_census` | a motion carries the corners of face `g` onto those of face `f` iff it equals a motion listed by `placementsBoth f g` (copies on either side of the face) |
 | `metal_counts_*` (4) | placements / tilted / admitted / admitted and tilted, per pair: RD·RD 576/432/144/0, RD·TRD 288/216/72/0, TRD·RD 288/216/72/0, TRD·TRD 216/72/144/0 (totals 1368/936/432/0, #133 Theorem 2) |
 | `ice_counts_*` (16) | placements / admitted per pair of ice cells (totals 3696 / 1464) |
-| `ice_eclipsed` | 48 placements admitted on the bare hexagons of the ice cells, of which exactly 24 are excluded geometrically |
+| `ice_eclipsed` | 48 placements admitted on the bare hexagons of the ice cells, of which exactly 24 fail the overlap test `excluded` |
 | `metal_contact`, `ice_contact` | in a keyed packing every face is covered by a copy placed by an admitted placement |
 | `metal_tiling_is_stacking` | nonempty keyed RD/TRD packings are close-packed stackings, TRD exactly at h layers, every site's cell one copy (#133 Theorem 6, first sentence, ideal ratio, proof steps (1)–(3)) |
 | `ice_tiling_is_stacking` | nonempty keyed ice packings are ice stackings, each atom's cell of its two letters, every atom's cell one copy (left open in #131 v1, Section 5; proved here) |
@@ -96,10 +99,11 @@ theorem ice_tiling_is_stacking {ι : Type*} (τ : ι → Cell) (M : ι → Motio
 ## Proof structure
 
 Exact data are integers; the finite checks run in the kernel (`decide +kernel`, standard axioms only), split per face
-to keep memory below 5 GB per module. `determine`: a motion is fixed by three corners of a face (cofactor identity).
+to keep each kernel check small. `determine`: a motion is fixed by three corners of a face (cofactor identity).
 `census`: the listed placements are all of them. `contact`: in a packing, census + witness points + the key.
 Per-face kernel checks (`faceOK`) also verify a *closure* property: for every window of a site, every keyed symmetry
-and every admitted placement across a bond face, the neighbour is the canonical cell of the neighbouring site. The
+and every admitted placement across a bond face, the neighbour is the canonical cell of the neighbouring site (metals:
+every face; ice: every bond face, where the placement either fails the overlap test or closes). The
 global argument (`MetalMain`, `IceTheoremAux`): copies sit at sites; every neighbour of a sitting copy sits; one
 position and one window per height (midpoints of nearest points of different positions lie inside both cells); the
 positions form a stacking; every copy sits at a site (metals: a site within distance < 1 and a ball of radius 1/2 in
@@ -115,9 +119,8 @@ lake build           # KeyedStackings, Challenge, Solution
 python3 scripts/compare_statements.py Challenge.lean Solution.lean .
 ```
 
-Recorded in a clean build (Gate A, 6 cores): 173 s; largest process 7.1 GB; with Lake's parallel jobs the whole
-build peaked at 24 GB. Built one at a time, each module stays below 5 GB and the slowest (kernel checks) take about
-one minute.
+Recorded in a clean build on a fresh clone (6 cores): 173 s; largest single process 7.1 GB; with Lake's parallel jobs
+the whole build peaked at 24 GB. The slowest modules (the kernel checks) take about one minute each.
 
 ## Literature
 

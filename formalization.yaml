@@ -8,12 +8,13 @@ project:
     The keyed cells of DICTO's papers #133 (rhombic and trapezo-rhombic
     dodecahedra, close-packed metals) and #131 (four oxygen cells, ice) are
     given by exact coordinates and marks. Proved in Lean: a motion of space
-    carries one face onto another corner for corner exactly when it is one of
-    the listed motions (census, with the copy on either side of the face); of
+    carries one face onto another corner for corner exactly when it equals one
+    of the motions listed by placementsBoth (census, with the copy on either side of the face); of
     these, the placements with the copy beyond the face number 1368 for the
     metal cells (936 tilting the layers) and 3696 for the ice cells, with the
     counts the key admits (432, none tilted; 1464); in any face-to-face packing by copies of
-    the cells in which the key fits wherever faces meet, every face is covered
+    the cells in which the key fits wherever a face lies on a face corner for
+    corner, every face is covered
     by a copy placed by an admitted placement; and every such nonempty packing
     (in particular every keyed face-to-face tiling of space) is, up to one isometry,
     the cell complex of a stacking: every copy is the cell of a site, of the
@@ -73,12 +74,12 @@ status:
   scope: >-
     Formalised (28 compared theorems): cells_corners_on_faces (sanity of the
     data); ice_eclipsed (48 placements admitted on bare hexagons, 24 of them
-    excluded geometrically); metal_census, ice_census (a motion
-    carries the corners of one face onto another iff it is a listed
-    placement); metal_counts_* and ice_counts_* (exact counts per pair of
+    failing the overlap test); metal_census, ice_census (a motion
+    carries the corners of one face onto another iff it equals a motion
+    listed by placementsBoth); metal_counts_* and ice_counts_* (exact counts per pair of
     cells); metal_contact, ice_contact (contacts in a keyed packing are
     admitted placements); metal_tiling_is_stacking, ice_tiling_is_stacking
-    (keyed face-to-face packings are stackings). Modelling: face-to-face is
+    (nonempty keyed face-to-face packings are stackings). Modelling: face-to-face is
     stated as faces coinciding corner for corner; the cell of a site in the
     conclusions is the local cell against the sites within squared distance
     1 (metals) or 25/24 (ice), whose equality with the Voronoi cell is
@@ -101,7 +102,7 @@ automation:
         checked in Lean by the kernel), compiling with Lake against Mathlib
         v4.35.0-rc2 on a Linux workstation.
       cost:
-        wall_time: "9 December 2026"
+        wall_time: "about one day (agent sessions on 9 December 2026)"
         spend_usd: "subscription-based"
         hardware: "local Linux workstation"
       prompting_notes: >-
@@ -126,7 +127,11 @@ fidelity:
     Voronoi cells of the stackings is the papers' input. (3) Face-to-face is
     stated corner for corner. (4) The conclusions use the local cell against
     the sites within squared distance 1 (metals) or 25/24 (ice). (5) Only the
-    direction "keyed packing implies stacking" is formalised.
+    direction "keyed packing implies stacking" is formalised. (6) Motions
+    include reflections, so copies may be mirror images and the motion Phi
+    of the conclusion may be improper. (7) The conclusions are stated for
+    nonempty keyed packings (disjoint interiors, faces matched corner for
+    corner, key fitting); covering of space is not assumed.
 
 review:
   status: "self-assessed"
@@ -154,7 +159,7 @@ alignment:
       lean: "KeyedStackings.metal_tiling_is_stacking"
       module: "Challenge"
       status: "proved"
-      note: "For keyed face-to-face packings; the converse is not formalised."
+      note: "For nonempty keyed face-to-face packings; the converse is not formalised."
     - source: "#131 key; census of placements of the keyed oxygen cells"
       lean: "KeyedStackings.ice_census"
       module: "Challenge"

@@ -24,7 +24,8 @@ theorem cells_corners_on_faces : ∀ A ∈ [rd, trd, iceCC, iceHH, iceHC, iceCH]
   exact cells_corners_on_faces'
 
 /-- **Census (close-packed cells).** A motion carries the corners of face `g` of one cell onto the corners of face
-`f` of another exactly when it is one of the listed placements. -/
+`f` of another exactly when it equals one of the motions listed by `placementsBoth f g` (copies on either side of the
+face). -/
 theorem metal_census (A B : Cell) (hA : A = rd ∨ A = trd) (hB : B = rd ∨ B = trd) (f : Face) (hf : f ∈ A.faces)
     (g : Face) (hg : g ∈ B.faces) (R : Motion) :
     R '' g.cornerSet = f.cornerSet ↔ ∃ p ∈ placementsBoth f g, ∀ x, R x = p.toFun x := by
@@ -69,7 +70,8 @@ theorem metal_tiling_is_stacking {ι : Type*} (τ : ι → Cell) (M : ι → Mot
   exact metal_tiling_is_stacking' τ M hτ hP i0
 
 /-- **Census (ice cells).** A motion carries the corners of face `g` of one cell onto the corners of face `f` of
-another exactly when it is one of the listed placements. -/
+another exactly when it equals one of the motions listed by `placementsBoth f g` (copies on either side of the
+face). -/
 theorem ice_census (A B : Cell) (hA : A ∈ iceCells) (hB : B ∈ iceCells) (f : Face) (hf : f ∈ A.faces)
     (g : Face) (hg : g ∈ B.faces) (R : Motion) :
     R '' g.cornerSet = f.cornerSet ↔ ∃ p ∈ placementsBoth f g, ∀ x, R x = p.toFun x := by
@@ -142,7 +144,7 @@ theorem ice_counts_ch_ch :
   exact ice_counts_ch_ch'
 
 /-- **The eclipsed placements of ice.** The key admits 48 placements of an ice cell on the bare hexagons of the
-ice cells; exactly 24 of them are excluded (some triangle face of the cell is such that every placement of any ice
+ice cells; exactly 24 of them are excluded (some triangle face of the cell is such that every admitted placement of an ice
 cell on it overlaps the placed cell); the other 24 do not fail this test (that they occur as contacts in stackings is
 the external computation of the papers, not a theorem here). -/
 theorem ice_eclipsed : (bareHexagonFlags.length, (bareHexagonFlags.filter id).length) = (48, 24) := by
